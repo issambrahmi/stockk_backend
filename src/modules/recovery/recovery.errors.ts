@@ -2,7 +2,8 @@ import { ApiError } from '../../utils/ApiError';
 
 export type RecoveryCode =
   | 'FORBIDDEN'
-  | 'WEAK_PASSPHRASE'
+  | 'WRONG_PASSWORD'
+  | 'WRONG_ADMIN_PASSWORD'
   | 'WRONG_PASSPHRASE'
   | 'INVALID_FILE'
   | 'UNSUPPORTED_VERSION'

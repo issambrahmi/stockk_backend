@@ -5,11 +5,14 @@ import * as ctrl from './recovery.controller';
 // backup can be much bigger than that.
 const router = Router();
 
-router.post('/export', ctrl.requireAdmin, express.json({ limit: '5mb' }), ctrl.exportBackup);
+// export (download): any active user + their own account password
+// import (restore):   ADMIN ONLY + the admin's account password
+router.post('/export', express.json({ limit: '5mb' }), ctrl.requireUserBody, ctrl.exportBackup);
 router.post(
   '/import',
-  ctrl.requireAdmin,
   express.raw({ type: () => true, limit: '1gb' }),
+  ctrl.parseImportFrame,
+  ctrl.requireAdminFrame,
   ctrl.importBackup,
 );
 
